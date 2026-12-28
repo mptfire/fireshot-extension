@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { computeCropRect } from "../src/crop";
+import { applyDragHandle, nudgeCropRect } from "../src/crop-adjust";
 import { formatCaptureFilename } from "../src/filename";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -59,5 +60,48 @@ describe("manifest security & parity", () => {
     expect(chromium.background.service_worker).toBe("background.js");
     expect(firefox.background.scripts).toEqual(["background.js"]);
     expect(firefox.browser_specific_settings.gecko.id).toBe("fireshot@mptfire.de");
+  });
+});
+
+describe("interactive crop adjust", () => {
+  const start = { x: 100, y: 100, width: 200, height: 150 };
+
+  it("moves without shrinking at edges", () => {
+    expect(applyDragHandle(start, "move", 500, -500, 500, 400)).toEqual({
+      x: 300,
+      y: 0,
+      width: 200,
+      height: 150,
+    });
+  });
+
+  it("expands outward and shrinks while respecting minimum crop size", () => {
+    expect(applyDragHandle(start, "nw", -40, -30, 500, 400)).toEqual({
+      x: 60,
+      y: 70,
+      width: 240,
+      height: 180,
+    });
+    expect(applyDragHandle(start, "se", -999, -999, 500, 400)).toEqual({
+      x: 100,
+      y: 100,
+      width: 4,
+      height: 4,
+    });
+  });
+
+  it("supports keyboard move (1px / 10px) and Shift resize", () => {
+    expect(nudgeCropRect(start, "ArrowRight", false, true, 500, 400)).toEqual({
+      x: 110,
+      y: 100,
+      width: 200,
+      height: 150,
+    });
+    expect(nudgeCropRect(start, "ArrowDown", true, false, 500, 400)).toEqual({
+      x: 100,
+      y: 100,
+      width: 200,
+      height: 151,
+    });
   });
 });

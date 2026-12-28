@@ -12,15 +12,28 @@
       <strong>Fireshot</strong>
       <span id="dims" class="dims"></span>
     </div>
-    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <span id="status" class="status" role="status" aria-live="polite">Drag edges or box to adjust crop</span>
     <div class="controls">
-      <button id="copyBtn" class="btn primary" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copy</button>
-      <button id="downloadBtn" class="btn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8V3"/></svg>Save PNG</button>
-      <button id="closeBtn" class="btn" type="button">Close</button>
+      <button id="fullBtn" class="btn" type="button" title="Expand selection to full tab">Full Tab</button>
+      <button id="copyBtn" class="btn primary" type="button" title="Copy cropped PNG (Ctrl+C)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copy</button>
+      <button id="downloadBtn" class="btn" type="button" title="Save cropped PNG (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8V3"/></svg>Save PNG</button>
+      <button id="closeBtn" class="btn" type="button" title="Close (Esc)">Close</button>
     </div>
   </header>
   <main class="stage">
-    <img id="preview" class="preview" alt="Captured screenshot">
+    <div id="canvasWrap" class="canvas-wrap" hidden>
+      <img id="preview" class="preview" alt="Captured screenshot" draggable="false">
+      <div id="cropBox" class="crop-box" data-handle="move">
+        <div class="handle nw" data-handle="nw"></div>
+        <div class="handle n" data-handle="n"></div>
+        <div class="handle ne" data-handle="ne"></div>
+        <div class="handle e" data-handle="e"></div>
+        <div class="handle se" data-handle="se"></div>
+        <div class="handle s" data-handle="s"></div>
+        <div class="handle sw" data-handle="sw"></div>
+        <div class="handle w" data-handle="w"></div>
+      </div>
+    </div>
   </main>
   <script type="module" src="result.js"></script>
 </body>

@@ -13,6 +13,13 @@ All notable changes to the Fireshot browser extension. Format: Keep a Changelog.
 - Popup/result buttons: "Download" renamed **Save** (disk icon), Copy carries a copy icon (owner request 2026-12-28).
 
 ### Added
+- Interactive crop adjustment in the result view: 8 resize handles, drag to move,
+  Full Tab reset, arrow-key nudge (1 px / Ctrl 10 px, Shift resizes east/south edge),
+  Ctrl+C copy, Ctrl+S save, Esc close. The service worker hands the full tab bitmap plus
+  the initial drag rectangle to result.html — crops expand outward, shrink, and apply at
+  Copy/Save time (senior-dev approved for v0.1.0).
+- Icon candidates staged: shutter-iris, crop-spark, viewfinder-target
+  (assets/icons/candidates/ + demo/icon-preview.html) — owner pick pending.
 - Visible tab capture and drag region capture (closed Shadow DOM overlay, Esc cancels).
 - Focused result view with Copy / Download PNG / Close; single-use capture handoff
   (bitmap wiped from memory on read).
