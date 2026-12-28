@@ -65,6 +65,11 @@ async function openResultTab(capture: { dataUrl: string; width: number; height: 
   await api.tabs.create({ url });
 }
 
+async function openResultError(message: string): Promise<void> {
+  const url = api.runtime.getURL(`result.html?error=${encodeURIComponent(message)}`);
+  await api.tabs.create({ url });
+}
+
 api.runtime.onMessage.addListener((message: Record<string, unknown>, sender, sendResponse) => {
   if (message.type === "FIRESHOT_START_REGION") {
     const tabId = typeof message.tabId === "number" ? message.tabId : undefined;
@@ -108,8 +113,11 @@ api.runtime.onMessage.addListener((message: Record<string, unknown>, sender, sen
       .captureVisibleTab(windowId, { format: "png" })
       .then((raw) => normalizeAndCrop(raw, rect))
       .then((cropped) => openResultTab(cropped))
-      .catch(() => {
+      .catch((err: unknown) => {
         pendingCapture = null;
+        // Surface the failure — never close the overlay and do nothing.
+        const msg = err instanceof Error ? err.message : "Capture failed.";
+        void openResultError(`Capture failed — ${msg}`).catch(() => {});
       });
     return false;
   }

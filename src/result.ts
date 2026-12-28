@@ -18,6 +18,13 @@ function setStatus(text: string, isError = false): void {
 }
 
 async function init(): Promise<void> {
+  const error = new URLSearchParams(window.location.search).get("error");
+  if (error) {
+    setStatus(`Capture failed — ${error}`, true);
+    copyBtn.disabled = true;
+    downloadBtn.disabled = true;
+    return;
+  }
   const id = new URLSearchParams(window.location.search).get("id");
   if (!id) {
     setStatus("No capture found.", true);

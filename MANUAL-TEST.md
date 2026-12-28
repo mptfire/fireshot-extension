@@ -1,5 +1,9 @@
 # Manual test matrix — v0.1.0-beta.1 (owner, interactive)
 
+**Serve the demo pages over localhost** (file:// pages block extension capture unless
+"Allow access to file URLs" is enabled): `http://localhost:8907/demo.html` and
+`http://localhost:8907/css-clobber.html` (server started in the repo demo/ folder).
+
 Prepared unpacked builds (no install needed):
 
 - Chromium/Brave: `dist/dev-chromium/` (from the packed zip)
@@ -20,14 +24,14 @@ Prepared unpacked builds (no install needed):
 | 2 | Esc during drag cancels (no result tab) | ☐ | ☐ |
 | 3 | Tiny drag (<2 px) cancels without error | ☐ | ☐ |
 | 4 | Capture Visible Tab → result view | ☐ | ☐ |
-| 5 | Popup "Copy Tab" (copy icon) → paste into GIMP/photo editor (no `clipboardWrite` declared) | ☐ | ☐ |
+| 5 | Popup "Copy Tab" (copy icon) → paste (no `clipboardWrite` declared) — **VERIFIED 2026-12-28**: pasted output 2560×1325 | ☑ | ☐ |
 | 6 | Result view Copy → paste elsewhere | ☐ | ☐ |
 | 7 | Result view **Save PNG** → lands in ~/Downloads as `fireshot_*.png` (VERIFIED 2026-12-28: 3 files, pattern correct, no save dialog) | ☑ | ☐ |
-| 8 | Restricted page error path: open `brave://settings` / `about:config`, click capture → clean error, no crash | ☐ | ☐ |
-| 9 | `demo/css-clobber.html`: overlay crosshair intact and usable | ☐ | ☐ |
-| 10 | Browser zoom 110% + region drag → crop matches selection (no 1–2 px drift) | ☐ | ☐ |
-| 11 | Reload the result tab → "Capture expired" (single-use handoff) | ☐ | ☐ |
-| 12 | Network check: extension makes zero requests (DevTools Network on background/result) | ☐ | ☐ |
+| 8 | Restricted page error path: `brave://settings` / `about:config`, click capture → **red error banner in the popup** (popup stays open), no crash | ☐ | ☐ |
+| 9 | `demo/css-clobber.html` **via localhost**: overlay intact; drag draws the selection box; release opens the result view. Any failure now shows a red error page (silent-failure bug fixed 2026-12-28) | ☐ | ☐ |
+| 10 | Browser zoom 110% + region drag → crop matches selection — **VERIFIED 2026-12-28** | ☑ | ☐ |
+| 11 | Reload the result tab → "Capture expired" — **VERIFIED 2026-12-28** | ☑ | ☐ |
+| 12 | Network check: zero requests (DevTools Network on background/result) — **VERIFIED 2026-12-28** | ☑ | ☐ |
 
 ## Screenshots (1280×800 window, zero PII, demo page only)
 
