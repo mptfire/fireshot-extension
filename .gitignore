@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.log
+docs/screenshots/.ext-og.tmp.svg

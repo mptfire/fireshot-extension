@@ -1,0 +1,31 @@
+# .ngit/release.yaml
+schema: 1
+application: dev.nbrowserext.fireshot
+pubkey: npub1zsyt45zfh2u28zuhvp66lljp8s6jrwlw7ckvfn34255e7jt37t9qx0xwsm
+name: Fireshot
+summary: Lightweight browser screenshot & region capture extension with zero telemetry.
+description: |
+  Clean-room MV3 browser extension for Chromium and Firefox. Captures the visible tab
+  or a dragged region via an isolated Shadow DOM overlay, crops locally in memory, and
+  copies or downloads clean PNGs with zero network requests and minimal permissions.
+tags: [browser-extension, privacy, screenshot, wayland, tools]
+license: MIT
+website: https://fireshot.mptfire.de
+repository: https://github.com/mptfire/fireshot-extension
+channel: beta
+
+publication:
+  blossom_servers:
+    - https://blossom.mptfire.de
+  relays:
+    - wss://relay.mptfire.de
+
+assets:
+  - file: dist/fireshot-{version}-chromium.zip
+    filename: fireshot-{version}-chromium.zip
+  - file: dist/fireshot-{version}-firefox.xpi
+    filename: fireshot-{version}-firefox.xpi
+  - file: dist/audit-report.json
+    filename: audit-report.json
+  - file: dist/updates.json
+    filename: updates.json

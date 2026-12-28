@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fireshot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hdr">
+    <img src="icons/icon32.png" width="22" height="22" alt="">
+    <h1>Fireshot</h1>
+    <span class="ver">v0.1.0</span>
+  </header>
+
+  <main class="actions">
+    <button id="regionBtn" class="btn primary" type="button">Select Region</button>
+    <button id="visibleBtn" class="btn" type="button">Capture Visible Tab</button>
+    <div class="row">
+      <button id="copyTabBtn" class="btn subtle" type="button">Copy Tab</button>
+      <button id="downloadTabBtn" class="btn subtle" type="button">Download Tab</button>
+    </div>
+  </main>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
