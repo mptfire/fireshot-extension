@@ -1,0 +1,40 @@
+# Manual test matrix — v0.1.0-beta.1 (owner, interactive)
+
+Prepared unpacked builds (no install needed):
+
+- Chromium/Brave: `dist/dev-chromium/` (from the packed zip)
+- Firefox: `dist/dev-firefox/` (from the packed .xpi)
+
+## Load
+
+- **Brave/Chrome:** open `brave://extensions` → Developer mode ON → **Load unpacked** →
+  select `~/dev/fireshot-extension/dist/dev-chromium`. Pin Fireshot.
+- **Firefox:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** →
+  select `~/dev/fireshot-extension/dist/dev-firefox/manifest.json`.
+
+## Matrix (tick each)
+
+| # | Test | Chromium | Firefox 128+ |
+|---|---|---|---|
+| 1 | Region drag on `demo/demo.html` → result view opens with correct crop | ☐ | ☐ |
+| 2 | Esc during drag cancels (no result tab) | ☐ | ☐ |
+| 3 | Tiny drag (<2 px) cancels without error | ☐ | ☐ |
+| 4 | Capture Visible Tab → result view | ☐ | ☐ |
+| 5 | Popup "Copy Tab" → paste into GIMP/photo editor (no `clipboardWrite` declared) | ☐ | ☐ |
+| 6 | Result view Copy → paste elsewhere | ☐ | ☐ |
+| 7 | Result view Download PNG → lands in ~/Downloads as `fireshot_*.png` | ☐ | ☐ |
+| 8 | Restricted page error path: open `brave://settings` / `about:config`, click capture → clean error, no crash | ☐ | ☐ |
+| 9 | `demo/css-clobber.html`: overlay crosshair intact and usable | ☐ | ☐ |
+| 10 | Browser zoom 110% + region drag → crop matches selection (no 1–2 px drift) | ☐ | ☐ |
+| 11 | Reload the result tab → "Capture expired" (single-use handoff) | ☐ | ☐ |
+| 12 | Network check: extension makes zero requests (DevTools Network on background/result) | ☐ | ☐ |
+
+## Screenshots (1280×800 window, zero PII, demo page only)
+
+Save exactly to `~/dev/fireshot-extension/docs/screenshots/`:
+
+1. `ext-popup.png` — demo page + Fireshot popup open
+2. `ext-region.png` — mid-drag crosshair + selection rect on the demo page
+3. `ext-result.png` — result view with a captured image
+
+Then tell the agent — OG card (`node scripts/build-og.mjs`) and the store audit run next.

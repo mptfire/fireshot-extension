@@ -12,3 +12,5 @@ All notable changes to the Fireshot browser extension. Format: Keep a Changelog.
   3× byte-identical sha256 verification.
 - Permissions: `activeTab`, `scripting`, `downloads` only (audit target: Low, ratio 0).
 - Store pipeline: `.ngit/release.yaml` (Blossom + NIP-82), audit report, catalog entry.
+- Firefox beta ships unsigned (about:debugging / Dev / Nightly); AMO unlisted signing
+  deliberately skipped for now (owner decision 2026-12-28). Chromium channel zip-only.

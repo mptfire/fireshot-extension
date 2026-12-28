@@ -27,6 +27,13 @@ npm run verify:pack  # deterministic build + 3x byte-identical sha256 verificati
 Packed artefacts land in `dist/`: `fireshot-<version>-chromium.zip` and
 `fireshot-<version>-firefox.xpi` (same content, browser-specific manifest).
 
+## Firefox install note
+
+The beta .xpi is **unsigned** (AMO unlisted signing deliberately skipped): load it via
+`about:debugging` (temporary) on release Firefox, or permanently on Firefox Developer
+Edition / Nightly (`xpinstall.signatures.required = false`). Release-channel installs
+would need AMO self-distribution signing later — tracked as a follow-up, not a blocker.
+
 ## Manual test matrix
 
 Load `dist/fireshot-0.1.0-chromium.zip` content unpacked (or `manifests/` + built JS) in
