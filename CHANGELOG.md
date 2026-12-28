@@ -4,6 +4,9 @@ All notable changes to the Fireshot browser extension. Format: Keep a Changelog.
 
 ## [0.1.0] — unreleased (beta)
 
+### Changed
+- Popup/result buttons: "Download" renamed **Save** (disk icon), Copy carries a copy icon (owner request 2026-12-28).
+
 ### Added
 - Visible tab capture and drag region capture (closed Shadow DOM overlay, Esc cancels).
 - Focused result view with Copy / Download PNG / Close; single-use capture handoff

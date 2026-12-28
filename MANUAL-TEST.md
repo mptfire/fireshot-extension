@@ -20,9 +20,9 @@ Prepared unpacked builds (no install needed):
 | 2 | Esc during drag cancels (no result tab) | ☐ | ☐ |
 | 3 | Tiny drag (<2 px) cancels without error | ☐ | ☐ |
 | 4 | Capture Visible Tab → result view | ☐ | ☐ |
-| 5 | Popup "Copy Tab" → paste into GIMP/photo editor (no `clipboardWrite` declared) | ☐ | ☐ |
+| 5 | Popup "Copy Tab" (copy icon) → paste into GIMP/photo editor (no `clipboardWrite` declared) | ☐ | ☐ |
 | 6 | Result view Copy → paste elsewhere | ☐ | ☐ |
-| 7 | Result view Download PNG → lands in ~/Downloads as `fireshot_*.png` | ☐ | ☐ |
+| 7 | Result view **Save PNG** → lands in ~/Downloads as `fireshot_*.png` (VERIFIED 2026-12-28: 3 files, pattern correct, no save dialog) | ☑ | ☐ |
 | 8 | Restricted page error path: open `brave://settings` / `about:config`, click capture → clean error, no crash | ☐ | ☐ |
 | 9 | `demo/css-clobber.html`: overlay crosshair intact and usable | ☐ | ☐ |
 | 10 | Browser zoom 110% + region drag → crop matches selection (no 1–2 px drift) | ☐ | ☐ |

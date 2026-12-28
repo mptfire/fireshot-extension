@@ -32,6 +32,7 @@ body {
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ic { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
 .stage {
   flex: 1; display: grid; place-items: center; padding: 24px; overflow: auto;
 }
