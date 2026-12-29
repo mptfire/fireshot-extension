@@ -28,5 +28,5 @@
     "firefox: no update_url in manifest — N/A for v0.1.0 (AMO deliberately skipped; Dev/Nightly-only beta per owner decision 2026-12-28)",
     "firefox: data_collection_permissions not declared — N/A while AMO submission is skipped"
   ],
-  "generatedAt": "2026-12-29T01:55:37.040Z"
+  "generatedAt": "2026-12-29T01:58:01.634Z"
 }
