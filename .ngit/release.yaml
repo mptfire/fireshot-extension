@@ -23,10 +23,10 @@ publication:
 assets:
   - file: dist/fireshot-{version}-chromium.zip
     filename: fireshot-{version}-chromium.zip
-    platform: chromium
+    platforms: [chromium]
   - file: dist/fireshot-{version}-firefox.xpi
     filename: fireshot-{version}-firefox.xpi
-    platform: firefox
+    platforms: [firefox]
   - file: dist/audit-report.json
     filename: audit-report.json
     platform_agnostic: true
