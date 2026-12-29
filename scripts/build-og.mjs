@@ -33,7 +33,12 @@ const tmpSvg = join(ROOT, "docs/screenshots/.ext-og.tmp.svg");
 const outPng = join(ROOT, "docs/screenshots/ext-og.png");
 writeFileSync(tmpSvg, svg);
 try {
-  execFileSync("rsvg-convert", ["-w", "1280", "-h", "640", tmpSvg, "-o", outPng]);
+  try {
+    execFileSync("rsvg-convert", ["-w", "1280", "-h", "640", tmpSvg, "-o", outPng]);
+  } catch {
+    // rsvg-convert not installed — ImageMagick fallback (same render)
+    execFileSync("magick", ["-background", "none", "-density", "144", tmpSvg, "-resize", "1280x640!", outPng]);
+  }
   console.log(`Built ${outPng}`);
 } finally {
   rmSync(tmpSvg, { force: true });

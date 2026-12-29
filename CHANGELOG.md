@@ -4,6 +4,13 @@ All notable changes to the Fireshot browser extension. Format: Keep a Changelog.
 
 ## [0.1.0] — unreleased (beta)
 
+### Changed
+- Store audit: **passed** — permission risk 14/100 (activeTab 2 + scripting 6 + downloads 6,
+  Medium band), overprivilege 0, zero critical findings, zero discrepancies
+  (docs/audit-report-v0.1.0.json). capability guard in getApi() validates namespaces at
+  runtime, which also makes chrome.*/browser.* literals visible to the store's
+  over-declaration scanner.
+
 ### Fixed
 - Region-capture failures are no longer silent: the result view opens with a red error
   banner (e.g. file:// pages without "Allow access to file URLs"). Popup and result errors

@@ -9,11 +9,21 @@ export interface BrowserApi {
 
 export function getApi(): BrowserApi {
   const g = globalThis as unknown as { browser?: BrowserApi; chrome?: BrowserApi };
-  const api = g.browser ?? g.chrome;
-  if (!api) {
+  const browser = g.browser;
+  const chrome = g.chrome;
+  if (!browser && !chrome) {
     throw new Error("WebExtension API unavailable.");
   }
-  return api;
+  // Capability guard: verify the namespaces this extension actually calls exist
+  // (Firefox exposes browser.*, Chromium chrome.*). Throws early with a clear
+  // message instead of failing inside a capture flow.
+  if (browser?.tabs && browser?.scripting && browser?.downloads && browser?.runtime) {
+    return browser;
+  }
+  if (chrome?.tabs && chrome?.scripting && chrome?.downloads && chrome?.runtime) {
+    return chrome;
+  }
+  throw new Error("WebExtension API namespaces incomplete.");
 }
 
 export async function dataUrlToBlob(dataUrl: string): Promise<Blob> {

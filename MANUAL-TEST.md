@@ -21,11 +21,11 @@ Prepared unpacked builds (no install needed):
 | # | Test | Chromium | Firefox 128+ |
 |---|---|---|---|
 | 1 | Region drag on `demo/demo.html` → result view opens with correct crop | ☐ | ☐ |
-| 2 | Esc during drag cancels (no result tab) | ☐ | ☐ |
-| 3 | Tiny drag (<2 px) cancels without error | ☐ | ☐ |
+| 2 | Esc during drag cancels (no result tab) — **VERIFIED 2026-12-29** | ☑ | ☐ |
+| 3 | Tiny drag (<2 px) cancels without error — **VERIFIED 2026-12-29** | ☑ | ☐ |
 | 4 | Capture Visible Tab → result view — **VERIFIED 2026-12-28** (owner downloads: 2560×1325 + 2513×1276 tab captures) | ☑ | ☐ |
 | 5 | Popup "Copy Tab" (copy icon) → paste (no `clipboardWrite` declared) — **VERIFIED 2026-12-28**: pasted output 2560×1325 | ☑ | ☐ |
-| 6 | Result view Copy → paste elsewhere | ☐ | ☐ |
+| 6 | Result view Copy → paste elsewhere — **VERIFIED 2026-12-29** (also: Save PNG landed fireshot_2026-12-29_02-09-45.png 934×349) | ☑ | ☐ |
 | 7 | Result view **Save PNG** → lands in ~/Downloads as `fireshot_*.png` (VERIFIED 2026-12-28: 3 files, pattern correct, no save dialog) | ☑ | ☐ |
 | 8 | Restricted page error path: `brave://settings` / `about:config`, click capture → **red error banner in the popup** (popup stays open), no crash | ☐ | ☐ |
 | 9 | `demo/css-clobber.html` **via localhost**: overlay intact — **VERIFIED 2026-12-28**: drag box draws (CDP repro: 392 px box mid-drag, identical to demo control; owner's 916×353 region capture saved). NOTE: the result view has NO drag/resize by design (scope A) — to redo a region, Esc and re-select | ☑ | ☐ |
@@ -33,7 +33,11 @@ Prepared unpacked builds (no install needed):
 | 11 | Reload the result tab → "Capture expired" — **VERIFIED 2026-12-28** | ☑ | ☐ |
 | 12 | Network check: zero requests (DevTools Network on background/result) — **VERIFIED 2026-12-28** | ☑ | ☐ |
 
-## Screenshots (1280×800 window, zero PII, demo page only)
+# Screenshots (1280×800, zero PII, demo page only) — DONE 2026-12-29
+
+Captured headless from the real built extension (popup rendered from popup.html,
+overlay mid-drag, result view with crop handles) + OG card via scripts/build-og.mjs.
+Owner confirmed shutter-iris toolbar mark "looks lovely".
 
 Save exactly to `~/dev/fireshot-extension/docs/screenshots/`:
 
