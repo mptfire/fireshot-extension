@@ -1,0 +1,39 @@
+{
+  "id": "dev.nbrowserext.fireshot",
+  "name": "Fireshot",
+  "summary": "Clean-room MV3 screenshot & region capture extension \u2014 visible tab or drag-selected region, adjustable crop, zero telemetry. Chromium + Firefox (Dev/Nightly unsigned beta).",
+  "version": "0.1.0",
+  "targets": [
+    "chromium",
+    "firefox"
+  ],
+  "publisher": {
+    "nostr_pubkey": "npub1zsyt45zfh2u28zuhvp66lljp8s6jrwlw7ckvfn34255e7jt37t9qx0xwsm",
+    "display_name": "mptfire",
+    "claimed": false
+  },
+  "source": {
+    "repo": "https://github.com/mptfire/fireshot-extension",
+    "license": "MIT"
+  },
+  "license": "MIT",
+  "icon_url": "/ext/fireshot/icon128.png",
+  "screenshots": [
+    "/ext/fireshot/popup.png",
+    "/ext/fireshot/region.png",
+    "/ext/fireshot/result.png"
+  ],
+  "audit": {
+    "status": "passed",
+    "report_url": "https://nbrowserextstore.mptfire.de/reports/fireshot-0.1.0.json",
+    "permission_risk_score": 14,
+    "overprivilege_ratio": 0,
+    "reproducibility": "not_attempted"
+  },
+  "anti_features": [],
+  "pq_attestation": {
+    "status": "none"
+  },
+  "firefox_id": "fireshot@mptfire.de",
+  "channel_note": "Firefox beta ships UNSIGNED (about:debugging / Dev / Nightly) \u2014 AMO self-distribution signing deliberately skipped (owner decision 2026-12-28)."
+}

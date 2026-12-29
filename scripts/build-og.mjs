@@ -22,10 +22,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" v
   <rect x="72" y="544" width="380" height="1" fill="#332a24"/>
   <text x="72" y="582" fill="#9c8f85" font-family="monospace" font-size="16">fireshot.mptfire.de · MIT · nBrowserExt Store</text>
   <defs>
-    <clipPath id="shotClip"><rect x="560" y="72" width="648" height="496" rx="14"/></clipPath>
+    <clipPath id="shotClip"><rect x="568" y="120" width="640" height="400" rx="14"/></clipPath>
   </defs>
-  <rect x="558" y="70" width="652" height="500" rx="16" fill="#2a2320" stroke="#ff6a3d" stroke-width="2"/>
-  <image x="560" y="72" width="648" height="496" preserveAspectRatio="xMidYMid slice"
+  <rect x="566" y="118" width="644" height="404" rx="16" fill="#2a2320" stroke="#ff6a3d" stroke-width="2"/>
+  <image x="568" y="120" width="640" height="400" preserveAspectRatio="xMidYMid meet"
          clip-path="url(#shotClip)" href="data:image/png;base64,${shotB64}"/>
 </svg>`;
 
