@@ -1,7 +1,5 @@
-# Pack verification 2026-12-29T01:18:28Z
-chromium: dist/fireshot-0.1.0-chromium.zip  sha256=8b31ceb024a78afa021321d181a69c35ace4840c4180690c012832f44a61326a
-  verified 3x byte-identical (8b31ceb024a78afa021321d181a69c35ace4840c4180690c012832f44a61326a)
-firefox: dist/fireshot-0.1.0-firefox.xpi  sha256=97290f5f61f5b929331d59281ef5a4ba929c06d0a4eac6702ec4e34bb5877af3
-  verified 3x byte-identical (97290f5f61f5b929331d59281ef5a4ba929c06d0a4eac6702ec4e34bb5877af3)
-
-# audit: passed, score 14, overprivilege 0 (docs/audit-report-v0.1.0.json)
+# Pack verification — release build v0.1.0 (SOURCE_DATE_EPOCH=1798509302, pinned to the tagged commit)
+chromium: dist/fireshot-0.1.0-chromium.zip  sha256=58b38fa12b0d073873c5b31a4db54e27ac3d8e584b56c3af8ab343c4ec11fb71
+  verified 3x byte-identical (58b38fa12b0d073873c5b31a4db54e27ac3d8e584b56c3af8ab343c4ec11fb71)
+firefox: dist/fireshot-0.1.0-firefox.xpi  sha256=fa41176cefa58b441021f6b866e7a95f5bca959165aa67ae9a6a0dc54e45d7aa
+  verified 3x byte-identical (fa41176cefa58b441021f6b866e7a95f5bca959165aa67ae9a6a0dc54e45d7aa)
