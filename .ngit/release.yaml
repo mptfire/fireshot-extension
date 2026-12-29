@@ -30,6 +30,3 @@ assets:
   - file: dist/audit-report.json
     filename: audit-report.json
     platform_agnostic: true
-  - file: dist/updates.json
-    filename: updates.json
-    platform_agnostic: true
