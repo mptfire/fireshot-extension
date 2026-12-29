@@ -18,8 +18,10 @@ All notable changes to the Fireshot browser extension. Format: Keep a Changelog.
   Ctrl+C copy, Ctrl+S save, Esc close. The service worker hands the full tab bitmap plus
   the initial drag rectangle to result.html — crops expand outward, shrink, and apply at
   Copy/Save time (senior-dev approved for v0.1.0).
-- Icon candidates staged: shutter-iris, crop-spark, viewfinder-target
-  (assets/icons/candidates/ + demo/icon-preview.html) — owner pick pending.
+- Icon mark redesigned: **shutter-iris** (owner pick 2026-12-28) — clean-room geometric
+  shutter squircle in the #ff6a3d palette; replaces the flame for the extension
+  (16/32/48/128 regenerated from the SVG master). Desktop app keeps the flame pending
+  a desktop-side adoption decision.
 - Visible tab capture and drag region capture (closed Shadow DOM overlay, Esc cancels).
 - Focused result view with Copy / Download PNG / Close; single-use capture handoff
   (bitmap wiped from memory on read).
