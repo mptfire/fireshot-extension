@@ -20,7 +20,7 @@ Prepared unpacked builds (no install needed):
 
 | # | Test | Chromium | Firefox 128+ |
 |---|---|---|---|
-| 1 | Region drag on `demo/demo.html` → result view opens with correct crop — **VERIFIED 2026-12-28/29** | ☑ | ☐ |
+| 1 | Region drag on `demo/demo.html` → result view opens with correct crop — **VERIFIED 2026-12-28/29** | ☑ | ☑ |
 | 2 | Esc during drag cancels (no result tab) — **VERIFIED 2026-12-29** | ☑ | ☐ |
 | 3 | Tiny drag (<2 px) cancels without error — **VERIFIED 2026-12-29** | ☑ | ☐ |
 | 4 | Capture Visible Tab → result view — **VERIFIED 2026-12-28** (owner downloads: 2560×1325 + 2513×1276 tab captures) | ☑ | ☐ |
@@ -32,7 +32,7 @@ Prepared unpacked builds (no install needed):
 | 10 | Browser zoom 110% + region drag → crop matches selection — **VERIFIED 2026-12-28** | ☑ | ☐ |
 | 11 | Reload the result tab → "Capture expired" — **VERIFIED 2026-12-28** | ☑ | ☐ |
 | 12 | Network check: zero requests (DevTools Network on background/result) — **VERIFIED 2026-12-28** | ☑ | ☐ |
-| 13 | Interactive crop-adjust: drag 8 handles outward/inward, box drag-move, Full Tab reset, arrow nudge (1 px / Ctrl 10 px), Shift resize, Ctrl+C / Ctrl+S / Esc — export uses the ADJUSTED crop dimensions | ☑ | ☐ |
+| 13 | Interactive crop-adjust: drag 8 handles outward/inward, box drag-move, Full Tab reset, arrow nudge (1 px / Ctrl 10 px), Shift resize, Ctrl+C / Ctrl+S / Esc — export uses the ADJUSTED crop dimensions | ☑ | ☑ |
 
 # Screenshots (1280×800, zero PII, demo page only) — DONE 2026-12-29
 
