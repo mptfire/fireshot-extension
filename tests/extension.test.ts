@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { computeCropRect } from "../src/crop";
 import { applyDragHandle, nudgeCropRect } from "../src/crop-adjust";
 import { formatCaptureFilename } from "../src/filename";
@@ -24,6 +24,18 @@ describe("crop math", () => {
       300
     );
     expect(res).toEqual({ x: 0, y: 0, width: 400, height: 300 });
+  });
+
+  it("rejects NaN geometry from malformed input; Infinity clamps to image bounds", () => {
+    expect(computeCropRect(
+      { x: NaN, y: 10, width: 100, height: 50, viewportWidth: 100, viewportHeight: 100, dpr: 1 },
+      200, 200
+    )).toBeNull();
+    // Infinity width clamps to the image edge (safe, in-bounds crop):
+    expect(computeCropRect(
+      { x: 0, y: 0, width: Infinity, height: 50, viewportWidth: 100, viewportHeight: 100, dpr: 1 },
+      200, 200
+    )).toEqual({ x: 0, y: 0, width: 200, height: 100 });
   });
 
   it("rejects accidental sub-2px clicks", () => {
@@ -103,5 +115,60 @@ describe("interactive crop adjust", () => {
       width: 200,
       height: 151,
     });
+  });
+});
+
+describe("background message layer (audit C-05)", () => {
+  const fakeApi = {
+    runtime: { getURL: (p: string) => "ext://" + p, onMessage: { addListener: () => {} } },
+    tabs: { create: async (o: { url: string }) => ({ id: 1, ...o }) },
+    scripting: { executeScript: async () => undefined },
+    downloads: {},
+  };
+
+  it("performs single-use handoff and wipes pending state on read", async () => {
+    vi.stubGlobal("chrome", fakeApi);
+    const bg = await import("../src/background");
+    const state = { pending: null as import("../src/background").PendingCapture | null };
+    const handler = bg.createMessageHandler(fakeApi as unknown as import("../src/browser-api").BrowserApi, state);
+    const tinyPng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    state.pending = { id: "abc123", dataUrl: tinyPng, initialCssRect: null };
+    let first: any = null;
+    const r1 = handler({ type: "FIRESHOT_TAKE_CAPTURE", id: "abc123" }, {}, (r) => { first = r; });
+    expect(r1).toBe(false);
+    expect(first.ok).toBe(true);
+    expect(first.capture.dataUrl).toBe(tinyPng);
+    expect(state.pending).toBeNull();
+    let second: any = null;
+    handler({ type: "FIRESHOT_TAKE_CAPTURE", id: "abc123" }, {}, (r) => { second = r; });
+    expect(second.ok).toBe(false);
+    expect(second.error).toMatch(/expired/i);
+  });
+
+  it("rejects unknown ids and empty captures", async () => {
+    const bg = await import("../src/background");
+    const state = { pending: null as import("../src/background").PendingCapture | null };
+    const handler = bg.createMessageHandler(fakeApi as unknown as import("../src/browser-api").BrowserApi, state);
+    let res: any = null;
+    handler({ type: "FIRESHOT_TAKE_CAPTURE", id: "nope" }, {}, (r) => { res = r; });
+    expect(res.ok).toBe(false);
+    const p = new Promise((resolve) => handler({ type: "FIRESHOT_OPEN_VISIBLE", dataUrl: "" }, {}, resolve));
+    const res2: any = await p;
+    expect(res2.ok).toBe(false);
+    expect(res2.error).toMatch(/empty/i);
+  });
+
+  it("opens a result tab for OPEN_VISIBLE with the full bitmap", async () => {
+    const bg = await import("../src/background");
+    const created: { url: string }[] = [];
+    const api = { ...fakeApi, tabs: { ...fakeApi.tabs, create: async (o: { url: string }) => { created.push(o); return { id: 2 }; } } };
+    const state = { pending: null as import("../src/background").PendingCapture | null };
+    const handler = bg.createMessageHandler(api as unknown as import("../src/browser-api").BrowserApi, state);
+    const tinyPng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const res: any = await new Promise((resolve) => handler({ type: "FIRESHOT_OPEN_VISIBLE", dataUrl: tinyPng }, {}, resolve));
+    expect(res.ok).toBe(true);
+    expect(created[0]!.url).toContain("result.html?id=");
+    expect(state.pending!.dataUrl).toBe(tinyPng);
+    expect(state.pending!.initialCssRect).toBeNull();
   });
 });

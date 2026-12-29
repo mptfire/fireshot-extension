@@ -35,5 +35,9 @@
     "status": "none"
   },
   "firefox_id": "fireshot@mptfire.de",
-  "channel_note": "Firefox beta ships UNSIGNED (about:debugging / Dev / Nightly) \u2014 AMO self-distribution signing deliberately skipped (owner decision 2026-12-28)."
+  "channel_note": "Firefox beta ships UNSIGNED (about:debugging / Dev / Nightly) \u2014 AMO self-distribution signing deliberately skipped (owner decision 2026-12-28).",
+  "package_url": "https://blossom.mptfire.de/d3025d33c6a40545986a90413a0162c7a815ca565245a29de99ce045cd0b2302.zip",
+  "sha256": "d3025d33c6a40545986a90413a0162c7a815ca565245a29de99ce045cd0b2302",
+  "firefox_package_url": "https://blossom.mptfire.de/08c8db4a9d9937745f481a6c7532a35a9705cc89b1453987ffe6faba95aba0e9.xpi",
+  "firefox_sha256": "08c8db4a9d9937745f481a6c7532a35a9705cc89b1453987ffe6faba95aba0e9"
 }

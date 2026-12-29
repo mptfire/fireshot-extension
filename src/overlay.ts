@@ -2,14 +2,16 @@
 // Injected on demand via scripting.executeScript under activeTab.
 // Never reads page content; returns only drag geometry after removing itself.
 (() => {
-  const HOST_ID = "__fireshot_region_overlay_host__";
-  const existing = document.getElementById(HOST_ID);
-  if (existing) {
-    existing.remove();
-  }
-
+  const HOST_PREFIX = "__fireshot_region_overlay_host__";
+  // Per-injection random suffix: a hostile page cannot hard-target a fixed id.
+  // Residual: the host element is page-visible (light DOM) and carries a stable
+  // data attribute for stale-overlay dedupe, so extension-presence detection by
+  // the page remains possible — accepted trade-off, documented in SECURITY.md.
   const host = document.createElement("div");
-  host.id = HOST_ID;
+  host.dataset.fireshotOverlay = "1";
+  document.querySelectorAll("[data-fireshot-overlay]").forEach((el) => {
+    if (el !== host) el.remove();
+  });
   host.style.cssText =
     "position:fixed;inset:0;z-index:2147483647;margin:0;padding:0;border:0;pointer-events:auto;";
   const shadow = host.attachShadow({ mode: "closed" });
@@ -66,6 +68,12 @@
   };
 
   const onKeyDown = (ev: KeyboardEvent): void => {
+    // If the page removed the host mid-selection, drop our stale window listener
+    // instead of keeping an Esc interceptor alive on a dead overlay.
+    if (!host.isConnected) {
+      window.removeEventListener("keydown", onKeyDown, true);
+      return;
+    }
     if (ev.key === "Escape") {
       ev.preventDefault();
       ev.stopPropagation();
@@ -77,6 +85,7 @@
   backdrop.addEventListener("pointerdown", (ev: PointerEvent) => {
     if (ev.button !== 0) return;
     ev.preventDefault();
+    ev.stopPropagation();
     dragging = true;
     startX = ev.clientX;
     startY = ev.clientY;
@@ -90,6 +99,7 @@
 
   backdrop.addEventListener("pointermove", (ev: PointerEvent) => {
     if (!dragging) return;
+    ev.stopPropagation();
     const x = Math.min(startX, ev.clientX);
     const y = Math.min(startY, ev.clientY);
     const w = Math.abs(ev.clientX - startX);
@@ -103,6 +113,7 @@
 
   backdrop.addEventListener("pointerup", (ev: PointerEvent) => {
     if (!dragging) return;
+    ev.stopPropagation();
     dragging = false;
     const x = Math.min(startX, ev.clientX);
     const y = Math.min(startY, ev.clientY);

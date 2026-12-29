@@ -35,6 +35,10 @@ export function computeCropRect(
   const top = Math.max(0, Math.min(imageHeight, Math.round(rect.y * scaleY)));
   const right = Math.max(0, Math.min(imageWidth, Math.round((rect.x + rect.width) * scaleX)));
   const bottom = Math.max(0, Math.min(imageHeight, Math.round((rect.y + rect.height) * scaleY)));
+  // Reject non-finite geometry (NaN/Infinity from malformed input) before size checks.
+  if (![left, top, right, bottom].every(Number.isFinite)) {
+    return null;
+  }
 
   const width = right - left;
   const height = bottom - top;
