@@ -1,0 +1,5 @@
+# Pack verification — release build v0.1.1 (SOURCE_DATE_EPOCH=1798514040, pinned to the tagged commit)
+chromium: /home/mynameissteve/dev/fireshot-extension/dist/fireshot-0.1.1-chromium.zip  sha256=3bad068547fe501bb2192f0a9f06eb086fd3c1a36f7a22ffec71a405ec86a336
+  verified 3x byte-identical (3bad068547fe501bb2192f0a9f06eb086fd3c1a36f7a22ffec71a405ec86a336)
+firefox: /home/mynameissteve/dev/fireshot-extension/dist/fireshot-0.1.1-firefox.xpi  sha256=1ed4bcb1907565d0660b62c3e04d5cf11eadd7f1e9c74250a71f8324e7eb6cd3
+  verified 3x byte-identical (1ed4bcb1907565d0660b62c3e04d5cf11eadd7f1e9c74250a71f8324e7eb6cd3)

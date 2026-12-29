@@ -2,6 +2,20 @@
 
 All notable changes to the Fireshot browser extension. Format: Keep a Changelog.
 
+## [0.1.1] — 2026-12-29
+
+Ships the security & privacy audit run-1 hardening (no behaviour changes beyond the fixes).
+
+### Fixed
+- C-01: NaN geometry from malformed input is rejected in the crop math (finite guard).
+- C-02: overlay host uses a per-injection random id; backdrop events stop propagation (drag coordinates never reach page listeners). Presence detection by the page remains possible and is documented.
+- C-03: a page-removed overlay now deregisters its stale Esc interceptor.
+- C-04: release preflight (scripts/verify-release-assets.mjs) binds dist/ artifacts to the recorded build hashes before publish.
+- C-05: background message layer is testable and covered (single-use handoff, wipe-on-read, rejection paths).
+
+### Changed
+- Privacy scrub: QA evidence genericized; repository history rewritten pre-publication (no personal paths in any blob).
+
 ## [0.1.0] — unreleased (beta)
 
 ### Changed
